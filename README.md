@@ -1,8 +1,8 @@
-# AIVOA Copilot — AI-Powered Customer Complaint Management System
+# AIVOA Copilot- AI-Powered Customer Complaint Management System
 
 An AI-powered Customer Complaint Management System built for the **AIVOA Round 1 Full Stack Developer Assessment**, targeted at the pharmaceutical manufacturing industry (API & FDF). The system uses a conversational AI agent — **AIVOA Copilot** — to extract, triage, and manage customer complaints end-to-end within a Quality Management System (QMS) workflow, from intake through Root Cause Analysis (RCA) and CAPA planning.
 
-## 📋 Overview
+##  Overview
 
 Pharmaceutical manufacturers are required to log, investigate, and resolve customer complaints as part of their QMS (per cGMP / 21 CFR Part 211). This project digitizes and automates that workflow:
 
@@ -12,7 +12,7 @@ Pharmaceutical manufacturers are required to log, investigate, and resolve custo
 - Once confirmed, the complaint is committed to a QMS ledger/registry.
 - From the registry, users can open an **Investigation Workspace** to review the AI agent's reasoning, run RCA, and generate a CAPA plan and audit-ready summary.
 
-## 🧠 AI Tools Implemented
+##  AI Tools Implemented
 
 | Feature | Description |
 |---|---|
@@ -25,7 +25,7 @@ Pharmaceutical manufacturers are required to log, investigate, and resolve custo
 | **Executive Summary** | Produces a 21 CFR Part 211-style audit report, exportable to PDF |
 | **LangGraph Execution Trace** | Visualizes the agent pipeline's step-by-step state graph across all nodes |
 
-## 🏗️ Tech Stack
+##  Tech Stack
 
 | Layer | Technology |
 |---|---|
@@ -100,7 +100,7 @@ Frontend runs at `http://localhost:3000`
 
 Go to [http://localhost:3000](http://localhost:3000)
 
-## 🧪 Demo Walkthrough
+## Demo Walkthrough
 
 1. **Log a complaint** — paste a description into the AIVOA Copilot chat, e.g.:
    > "Apollo Pharmacy reported discolored capsules in Amoxicillin Capsules 500 mg. Batch number AMX240602. Manufacturing date March 2026. Expiry date February 2028."
@@ -116,14 +116,14 @@ Go to [http://localhost:3000](http://localhost:3000)
    - CAPA Plan (approve the recommended plan)
    - Executive Summary (21 CFR Part 211-style report, exportable to PDF)
 
-## 🧩 Architecture & Design Decisions
+##  Architecture & Design Decisions
 
 - **LangGraph pipeline**: the complaint lifecycle (extraction → completeness check → risk classification → RCA → CAPA → summary) is modeled as a directed graph of nodes, so each stage's reasoning is traceable and independently testable.
 - **Groq (gemma2-9b-it)** was chosen for low-latency extraction and classification; `llama-3.3-70b-versatile` is used where longer context or more nuanced reasoning is needed (e.g. RCA/CAPA generation).
 - **Redux** centralizes complaint form and chat state so the Copilot chat and the form stay in sync in real time.
 - **21 CFR Part 211 alignment**: the executive summary format mirrors standard pharmaceutical audit documentation to reflect real-world QMS requirements.
 
-## 🔧 Troubleshooting
+## Troubleshooting
 
 **"Error connecting to AI Copilot"** — ensure the backend (`python run.py`) is running before using the frontend, and that `GROQ_API_KEY` is set correctly.
 
